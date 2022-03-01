@@ -130,4 +130,4 @@ $app->alias(['name', 'hwn', 'n'], 'App\Commands\Hello_World\Name@handle');
 $app->run()
 ```
 
-In the alias above all three of the passed values will call the ``handle`` method of the name class.
+In the alias above all three of the passed values will call the ``handle`` method of the ``Name`` class.
