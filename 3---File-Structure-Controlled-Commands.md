@@ -105,6 +105,29 @@ Using this structure you can add an unlimited amount of commands and subcommands
 This is where aliases really can be helpful. Think of our last command ``dcli hello-world name`` we could add an alias to our application entry point like the following to give users a shortcut for this command. These aliases need to be unique and not have conflicts with other commands.
 
 ```php
+#!/usr/bin/php
+<?php
+
+if (php_sapi_name() !== 'cli') {
+    exit;
+}
+
+require_once __DIR__ . "/vendor/autoload.php";
+
+use App\Core\Application;
+use App\Core\Config;
+use App\Core\Command_Container;
+
+// Get any user set config values
+$config = Config::load(__DIR__ . "/App/config.ini")->get();
+$command_container = new Command_Container($config, $argv);
+
+$app = Application::load($command_container);
+
+// Alias for hello-world name
 $app->alias(['name', 'hwn', 'n'], 'App\Commands\Hello_World\Name@handle');
+
+$app->run()
 ```
+
 In the alias above all three of the passed values will call the ``handle`` method of the name class.
