@@ -17,12 +17,15 @@ Once you have at least created/renamed this file and made it executable you can 
 #!/usr/bin/php
 <?php
 
+// This makes sure we are only being called from the CLI
 if (php_sapi_name() !== 'cli') {
     exit;
 }
 
+// Require the autoload file
 require_once __DIR__ . "/vendor/autoload.php";
 
+// The core DCLI files we need
 use App\Core\Application;
 use App\Core\Config;
 use App\Core\Command_Container;
