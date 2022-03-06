@@ -11,6 +11,8 @@ Once the project is created you will need to either rename the ``src/dcli`` file
 
 Once you have at least created/renamed this file and made it executable you can start setting up your project.
 
+You will also need to create your ``config.ini`` file to pass into ``Config``.
+
 ## Basic Application File
 
 ```php
